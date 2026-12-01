@@ -7,7 +7,7 @@ _main = {
             appver: new Date().getFullYear() + "." + (new Date().getMonth() + 1),
             owner: "SD NEGERI TISNONEGARAN 3 PROBOLINGGO",
             createdYear: "2022-" + new Date().getFullYear(),
-            appbackgroundcolor: ()=>{return $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.8)")},
+            appbackgroundcolor: () => { return $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.8)") },
         },
         gapi: {
             clientId: "666683014815-5urr0akccfc5scgfm1ao6r5e5kn63707.apps.googleusercontent.com",
@@ -40,6 +40,12 @@ _main = {
             userdept: null,
             photo: null,
         },
+        usermenu: [
+            { id: 1, name: 'Profile', icon: 'user' },
+            { id: 4, name: 'Messages', icon: 'email', badge: '5', },
+            { id: 2, name: 'Friends', icon: 'group' },
+            { id: 3, name: 'Exit', icon: 'runner' },
+        ],
     },
     arrVarGlobal: {
         _actPageContains: null,
@@ -53,12 +59,14 @@ _main = {
     navigator: {
         dashboard: [
             {
-                "key": "01. Arteji Album",
+                "id": 1,
+                "text": "Artega Album",
                 "items": [
                 ]
             },
             {
-                "key": "02. Profil Sekolah",
+                "id": 2,
+                "text": "Profil Sekolah",
                 "items": [
                     {
                         "id": "",
@@ -143,7 +151,8 @@ _main = {
                 ]
             },
             {
-                "key": "03. Peserta Didik",
+                "id": 3,
+                "text": "Peserta Didik",
                 "items": [
                     {
                         "id": "",
@@ -209,7 +218,8 @@ _main = {
                 ]
             },
             {
-                "key": "04. Pegawai",
+                "id": 4,
+                "text": "Pegawai",
                 "items": [
                     {
                         "id": "",
@@ -274,7 +284,8 @@ _main = {
                 ]
             },
             {
-                "key": "05. Prasarana",
+                "id": 5,
+                "text": "Prasarana",
                 "items": [
                     {
                         "id": "",
@@ -371,7 +382,8 @@ _main = {
                 ]
             },
             {
-                "key": "06. Program kegiatan",
+                "id": 6,
+                "text": "Program kegiatan",
                 "items": [
                     {
                         "id": "",
@@ -436,7 +448,8 @@ _main = {
                 ]
             },
             {
-                "key": "07. Ekstrakurikuler",
+                "id": 7,
+                "text": "Ekstrakurikuler",
                 "items": [
                     {
                         "id": "",
@@ -561,7 +574,8 @@ _main = {
                 ]
             },
             {
-                "key": "08. Prestasi",
+                "id": 8,
+                "text": "Prestasi",
                 "items": [
                     {
                         "id": "",
@@ -1374,7 +1388,7 @@ window.onload = () => {
 };
 
 //=======================================================
-$(document).ready(function () {
+$(document).ready(async function () {
 
     //App Head =================================================
     let _titleApp = document.createElement('title');
@@ -1386,7 +1400,6 @@ $(document).ready(function () {
     _iconApp.type = "image/icon type";
     _iconApp.href = _main.appConfig.app.iconUrl;
     document.head.appendChild(_iconApp);
-    // document.getElementById("LayoutFooter").innerHTML = `<i class="far fa-copyright"></i>${_main.appConfig.app.createdYear}<br>${_main.appConfig.app.owner}`;
 
     _element = {
         //Item Header =================================================
@@ -1399,40 +1412,13 @@ $(document).ready(function () {
                         visible: true,
                         cssClass: undefined,
                         template: `
-                            <div id=UserPict style="padding: 0 0 0 8px;text-align: center; vertical-align: middle;">
-                                <img src="./assets/images/ePlatformAIO-white.png" style=";vertical-align: middle;object-fit:scale-down;max-height:38px")></img>
+                            <div id=UserPict style="padding: 0 0 0 12px;text-align: center; vertical-align: middle;">
+                                <img src="./assets/images/ePlatformAIO-white.png" style=";vertical-align: middle;object-fit:scale-down;max-height:46px")></img>
                             </div>                           
                         `,
                     },
                     {
-                        location: "after", //before|center|after
-                        locateInMenu: "never", //auto|never|always
-                        visible: _main.account.user.cred == null ? false : true,
-                        cssClass: undefined,
-                        template: `
-                            <div id=UserPict style="text-align: center; vertical-align: middle; padding: 0 10px 0 10px;">
-                                <img src="./assets/images/user.jpg" style="object-fit:scale-down;max-height:36px;border-radius:100%;box-shadow: 0 0 3px 0 rgba(193, 193, 193, 0.7);;"></img>
-                            </div>`,
-                        // widget: "dxButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
-                        options: {
-                            index: 1,
-                            // elementAttr: { id: "elHeader-" + (0).toString().padStart(3, "0"), },
-                            icon: _main.account.user.cred == null ? "fas fa-circle-user fa-2x" : _main.account.user.photo,
-                            // text: _main.account.user.cred == null ? "" : _main.account.user.username,
-                            template: undefined,
-                            label: "",
-                            hint: "",
-                            stylingMode: "text", //text|outlined|contained
-                            type: "normal", //normal|default|danger|success
-                            hoverStateEnabled: false,
-                            focusStateEnabled: false,
-                            activeStateEnabled: false,
-                            disabled: _main.account.user.cred == null ? true : false,
-                            visible: true,
-                        },
-                    },
-                    {
-                        location: "after", //before|center|after
+                        location: "before", //before|center|after
                         locateInMenu: "always", //auto|never|always
                         visible: true,
                         cssClass: undefined,
@@ -1449,7 +1435,7 @@ $(document).ready(function () {
                             type: "normal", //normal|default|danger|success
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
-                            activeStateEnabled: true,
+                            activeStateEnabled: false,
                             disabled: false,
                             visible: true,
                             onClick: () => {
@@ -1460,45 +1446,57 @@ $(document).ready(function () {
                         },
                     },
                     {
-                        location: "after", //before|center|after
-                        locateInMenu: _main.account.user.cred == null ? "never" : "always", //auto|never|always
+                        location: "before", //before|center|after
+                        locateInMenu: "never",//_main.account.user.cred == null ? "never" : "always", //auto|never|always
                         visible: true,
-                        widget: "dxButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
+                        widget: "dxDropDownButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
                         options: {
                             index: 3,
-                            // elementAttr: { id: "elHeader-" + (1).toString().padStart(3, "0"), },
-                            icon: _main.account.user.cred == null ? "fas fa-circle-user fa-2x" : _main.account.user.photo,
-                            text: _main.account.user.cred == null ? "Login" : "Logout",
-                            template: undefined,
+                            items: [
+                                { id: 1, name: 'Profile', icon: 'user' },
+                                {
+                                    id: 4, name: 'Messages', icon: 'email', badge: '5',
+                                },
+                                { id: 2, name: 'Friends', icon: 'group' },
+                                { id: 3, name: 'Exit', icon: 'runner' },
+                            ],
+                            key: "id",
+                            displayExpr: "name",
+                            icon: _main.account.user.cred == null ? "fas fa-right-to-bracket fa-rotate-0" : _main.account.user.photo,
+                            text: _main.account.user.cred == null ?
+                                "Masuk ke Platform" : "Logout",
+                            // template: function(data, element){},
                             label: "",
                             hint: "",
-                            stylingMode: "text", //text|outlined|contained
+                            stylingMode: "contained", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
+                            wrapItemText: true,
+                            splitButton: false,
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
-                            activeStateEnabled: true,
+                            activeStateEnabled: false,
                             disabled: false,
                             visible: true,
                             onClick: () => {
                                 // if (_main.account.user.cred != null && _main.account.user.userstate != "Peserta Didik") {
-                                _element.LayoutContains.toggle();
+                                //_element.LayoutContains.toggle();
                                 // };
                             },
                         },
-                    }, ,
+                    },
                 ]
             }).dxToolbar("instance"),
 
         //Layout Contains =================================================
         LayoutContains:
             $('#LayoutContent').dxDrawer({
-                opened: true,
+                opened: false,
                 animationEnabled: false,
                 revealMode: "slide", //"slide | expand"
-                openedStateMode: $(window).width() < 980 ? "overlap" : "shrink", //shrink //overlap
+                openedStateMode: $(window).width() < 680 ? "overlap" : "shrink", //shrink //overlap
                 position: 'left', //right
-                shading: $(window).width() < 600 ? true : false,
-                closeOnOutsideClick: $(window).width() < 980 ? true : false,
+                shading: $(window).width() < 680,
+                closeOnOutsideClick: false,//$(window).width() < 680 ? true : false,
             }).dxDrawer('instance'),
 
         //Layout Footer =================================================
@@ -1511,91 +1509,78 @@ $(document).ready(function () {
                         visible: true,
                         template: `<i class="far fa-copyright"></i>${_main.appConfig.app.createdYear}<br>${_main.appConfig.app.owner}`,
                     },
-                ]
+                ],
             }).dxToolbar("instance"),
 
         //Item PageToolbar =================================================
-        PageToolbar:
-            $("#PageToolbar").dxToolbar({
+        PageHeader:
+            $("#PageHeader").dxToolbar({
                 items: [
+                    // =================================
+                    // LEFT/BEFORE AREA
+                    // =================================
                     {
                         location: "before", //before|center|after
                         locateInMenu: "never", //auto|never|always
                         visible: true,
-                        cssClass: "items-before",
+                        // cssClass: "items-before",
                         widget: "dxButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
                         options: {
                             index: 0,
-                            elementAttr: { id: "elPageToolbar-" + (0).toString().padStart(3, "0"), style: "margin: 0 6px 0 6px;padding: 0 10px 0 10px;", },
+                            elementAttr: { id: "elPageToolbar-" + (0).toString().padStart(3, "0"), style: "padding: 0 1rem 0 1rem;", },
                             icon: "fas fa-right-from-bracket fa-rotate-0",
-                            text: "",
+                            text: undefined,
                             template: undefined,
-                            label: "",
-                            hint: "",
-                            stylingMode: "text", //text|outlined|contained
+                            label: undefined,
+                            hint: undefined,
+                            stylingMode: "contained", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
                             activeStateEnabled: true,
                             disabled: false,
                             visible: true,
-                            onClick: () => {
+                            onClick: (e) => {
                                 // if (_main.account.user.cred != null && _main.account.user.userstate != "Peserta Didik") {
                                 _element.LayoutContains.toggle();
+                                e.component.option("icon", e.component.option("icon") == "fas fa-right-from-bracket fa-rotate-0" ?
+                                    "fas fa-right-from-bracket fa-rotate-180" : "fas fa-right-from-bracket fa-rotate-0"
+                                );
                                 // };
                             },
                         },
                     },
                     {
-                        location: "before", //before|center|after
-                        locateInMenu: "never", //auto|never|always
+                        location: "after",
+                        locateInMenu: "auto",
                         visible: true,
-                        cssClass: "Page-Title",
-                        widget: "dxDropDownButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
-                        options: {
-                            index: 1,
-                            items: ['Download Trial For Visual Studio', 'Download Trial For All Platforms', 'Package Managers'],
-                            splitButton: true,
-                            width: "100%",
-                            useSelectMode: true,
-                            elementAttr: { id: "elPageToolbar-" + (1).toString().padStart(3, "0"), style: "margin: 0 6px 0 10px;padding: 0 10px 0 10px;" },
-                            icon: undefined,
-                            text: "Instrumen Data Pegawai",
-                            template: undefined,
-                            label: "",
-                            hint: "",
-                            stylingMode: "outlined", //text|outlined|contained
-                            type: "default", //normal|default|danger|success
-                            hoverStateEnabled: true,
-                            focusStateEnabled: true,
-                            activeStateEnabled: true,
-                            disabled: false,
-                            visible: true,
-                        },
                     },
-                    {
-                        location: "after", //before|center|after
-                        widget: "dxButtonGroup", //dxButton|dxButtonGroup|dxToolbar|dxTabs
-                        locateInMenu: "auto", //auto|never|always
-                        visible: false,
-                        cssClass: "items-after",
-                        options: {},
-                    },
+                    // =================================
+                    // CENTER AREA
+                    // =================================
+                    // {
+                    //     location: "center",
+                    //     locateInMenu: "auto",
+                    //     visible: true,
+                    // },
+                    // =================================
+                    // RIGHT/AFTER AREA - FLEXIBLE
+                    // =================================
                     {
                         location: "after", //before|center|after
                         locateInMenu: "never", //auto|never|always
                         visible: true,
                         widget: "dxButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
-                        cssClass: "items-after",
+                        // cssClass: "items-after",
                         options: {
                             index: 3,
-                            elementAttr: { id: "elPageToolbar-" + (3).toString().padStart(3, "0"), style: "margin: 0 10px 0 6px;padding: 0 10px 0 10px;" },
+                            elementAttr: { id: "elPageToolbar-" + (3).toString().padStart(3, "0"), style: "padding: 0 1rem 0 1rem;" },
                             icon: "fas fa-refresh",
                             text: "",
                             template: undefined,
                             label: "",
                             hint: "",
-                            stylingMode: "text", //text|outlined|contained
+                            stylingMode: "contained", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
@@ -1603,7 +1588,7 @@ $(document).ready(function () {
                             disabled: false,
                             visible: true,
                             onClick() {
-                                _element.PageToolbar.option("items[2].visible", false);
+                                // _element.PageToolbar.option("items[2].visible", false);
 
                                 $("#PageContains").empty();
                                 $("#PageContains").load(_main.arrVarGlobal._actPageContains);
@@ -1648,31 +1633,44 @@ $(document).ready(function () {
     };
 
     //===CHANGE COLOR TO BASE UI ===========================================================================
-    document.getElementById("PageToolbar").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.1)");
-    
+    document.getElementById("LayoutHeader").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
+
+    document.getElementById("LayoutContent").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
+    document.getElementById("PageContains").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.9)");
+
+    document.getElementById("LayoutFooter").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
+
+    document.getElementById("PageHeader").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
+
     //==============================================================================
-    _PageSidebar(_main.navigator.main);    
-    _main.arrVarGlobal._actPageContains = "/master/Homepage/Homepage_Home.html";
+    _PageSidebar(_main.navigator.main);
+
+    _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
     $("#PageContains").empty();
     $("#PageContains").load(_main.arrVarGlobal._actPageContains);
+
     $(window).resize(function () {
-        _element.LayoutContains.option("openedStateMode", $(window).width() < 960 ? "overlap" : "shrink");
+        _element.LayoutContains.option("openedStateMode", $(window).width() < 680 ? "overlap" : "shrink");
     });
+
 });
 
 //=== Sidebar ======================================================================
 function _PageSidebar(_dataSource) {
-    _element.LayoutContains.option("template",
+    _element.LayoutContains.option(
+        "template",
         () => {
             return $("<div>").dxList({
-                keyExpr: "key",
                 dataSource: _dataSource,
-                elementAttr: { 
-                    class: "ContainsSidebar",
-                    style: "background-color: " + $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ",)"), 
+                keyExpr: "id",
+                displayExpr: "text",
+                elementAttr: {
+                    style: $(window).width() < 680 ?
+                        "background-color: " + $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ",0.9)") :
+                        "background-color: " + $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ",0.05)"),
                 },
-                hoverStateEnabled: false,
-                focusStateEnabled: false,
+                hoverStateEnabled: true,
+                focusStateEnabled: true,
                 activeStateEnabled: true,
                 grouped: true,
                 collapsible: false,
@@ -1687,9 +1685,12 @@ function _PageSidebar(_dataSource) {
                 width: 265,
                 selectionMode: "single",
                 onItemClick(e) {
-                    _element.PageToolbar.option("items[1].text", e.itemData.text);
-                    _element.PageToolbar.option("items[2].visible", false);
-                    _element.LayoutContains.toggle();
+                    $(window).width() < 680 ?
+                        _element.LayoutContains.toggle()
+                        : null;
+                    _element.PageHeader.option("items[1].text", e.itemData.text);
+                    // _element.PageHeader.option("items[2].visible", false);
+
 
                     $("#PageContains").empty();
                     _main.arrVarGlobal._actPageContains = e.itemData["target"];
