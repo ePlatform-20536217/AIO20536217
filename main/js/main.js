@@ -1389,7 +1389,6 @@ window.onload = () => {
 
 //=======================================================
 $(document).ready(async function () {
-
     //App Head =================================================
     let _titleApp = document.createElement('title');
     _titleApp.innerHTML = _main.appConfig.app.title;
@@ -1431,7 +1430,7 @@ $(document).ready(async function () {
                             template: undefined,
                             label: "",
                             hint: "",
-                            stylingMode: "text", //text|outlined|contained
+                            stylingMode: "outlined", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
@@ -1439,14 +1438,17 @@ $(document).ready(async function () {
                             disabled: false,
                             visible: true,
                             onClick: () => {
-                                if (_main.account.user.cred != null && _main.account.user.userstate != "Peserta Didik") {
-                                    _element.LayoutContains.toggle();
-                                };
+                                _element.PageHeader.option("items[1].text", "Kebijakan dan Ketentuan");
+                                // _element.PageHeader.option("items[2].visible", false);
+
+                                $("#PageContains").empty();
+                                _main.arrVarGlobal._actPageContains = "/pages/privacyandterms/privacyandterms.html";
+                                $("#PageContains").load(_main.arrVarGlobal._actPageContains);
                             }
                         },
                     },
                     {
-                        location: "before", //before|center|after
+                        location: "after", //before|center|after
                         locateInMenu: "never",//_main.account.user.cred == null ? "never" : "always", //auto|never|always
                         visible: true,
                         widget: "dxDropDownButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
@@ -1468,7 +1470,7 @@ $(document).ready(async function () {
                             // template: function(data, element){},
                             label: "",
                             hint: "",
-                            stylingMode: "contained", //text|outlined|contained
+                            stylingMode: "outlined", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
                             wrapItemText: true,
                             splitButton: false,
@@ -1495,7 +1497,7 @@ $(document).ready(async function () {
                 revealMode: "slide", //"slide | expand"
                 openedStateMode: $(window).width() < 680 ? "overlap" : "shrink", //shrink //overlap
                 position: 'left', //right
-                shading: $(window).width() < 680,
+                // shading: $(window).width() < 680,
                 closeOnOutsideClick: false,//$(window).width() < 680 ? true : false,
             }).dxDrawer('instance'),
 
@@ -1533,7 +1535,7 @@ $(document).ready(async function () {
                             template: undefined,
                             label: undefined,
                             hint: undefined,
-                            stylingMode: "contained", //text|outlined|contained
+                            stylingMode: "outlined", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
@@ -1551,8 +1553,8 @@ $(document).ready(async function () {
                         },
                     },
                     {
-                        location: "after",
-                        locateInMenu: "auto",
+                        location: "before",
+                        locateInMenu: "never",
                         visible: true,
                     },
                     // =================================
@@ -1580,7 +1582,7 @@ $(document).ready(async function () {
                             template: undefined,
                             label: "",
                             hint: "",
-                            stylingMode: "contained", //text|outlined|contained
+                            stylingMode: "outlined", //text|outlined|contained
                             type: "normal", //normal|default|danger|success
                             hoverStateEnabled: true,
                             focusStateEnabled: false,
@@ -1588,8 +1590,7 @@ $(document).ready(async function () {
                             disabled: false,
                             visible: true,
                             onClick() {
-                                // _element.PageToolbar.option("items[2].visible", false);
-
+                                // _element.PageHeader.option("items[2].visible", false);
                                 $("#PageContains").empty();
                                 $("#PageContains").load(_main.arrVarGlobal._actPageContains);
                             },
@@ -1631,17 +1632,16 @@ $(document).ready(async function () {
                 width: "auto",
             }).dxActionSheet("instance"),
     };
-
+    // _notify($(".dx-widget").css("border-color"));
     //===CHANGE COLOR TO BASE UI ===========================================================================
-    document.getElementById("LayoutHeader").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
+    document.getElementById("LayoutHeader").style.borderColor = $(".dx-button").css("border-color");
 
-    document.getElementById("LayoutContent").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
-    document.getElementById("PageContains").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.9)");
+    document.getElementById("LayoutContent").style.borderColor = $(".dx-button").css("border-color");
+    // document.getElementById("PageContains").style.backgroundColor = $(".dx-button").css("border-color").replace("rgb", "rgba").replace(")", ", 0.9)");
 
-    document.getElementById("LayoutFooter").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
+    document.getElementById("LayoutFooter").style.borderColor = $(".dx-button").css("border-color");
 
-    document.getElementById("PageHeader").style.backgroundColor = $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ", 0.08)");
-
+    document.getElementById("PageHeader").style.borderColor = $(".dx-button").css("border-color");
     //==============================================================================
     _PageSidebar(_main.navigator.main);
 
@@ -1664,13 +1664,17 @@ function _PageSidebar(_dataSource) {
                 dataSource: _dataSource,
                 keyExpr: "id",
                 displayExpr: "text",
+                cssClass: "MainSidebar",
                 elementAttr: {
-                    style: $(window).width() < 680 ?
-                        "background-color: " + $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ",0.9)") :
-                        "background-color: " + $(".dx-widget").css("color").replace("rgb", "rgba").replace(")", ",0.05)"),
+                    style:
+                        "padding:0.3rem;" +
+                        "background-color: " + $("body").css("background") + ";" +
+                        "border-radius:0;" +
+                        "border-right: 0.0625rem solid;" +
+                        "border-color: " + $(".dx-button").css("border-color"),
                 },
                 hoverStateEnabled: true,
-                focusStateEnabled: true,
+                focusStateEnabled: false,
                 activeStateEnabled: true,
                 grouped: true,
                 collapsible: false,
@@ -1689,8 +1693,6 @@ function _PageSidebar(_dataSource) {
                         _element.LayoutContains.toggle()
                         : null;
                     _element.PageHeader.option("items[1].text", e.itemData.text);
-                    // _element.PageHeader.option("items[2].visible", false);
-
 
                     $("#PageContains").empty();
                     _main.arrVarGlobal._actPageContains = e.itemData["target"];
