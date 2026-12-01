@@ -1,0 +1,163 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.dx-viewport {
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d1117;
+}
+
+.dx-widget {
+  border-radius: 0.3rem;
+}
+
+/* ==================================================================================== */
+.dx-button {
+  min-height: 2.5rem;
+  text-wrap: true;
+}
+
+.dx-dropdownbutton {
+  overflow: hidden !important;
+  border-radius: unset !important;
+}
+
+.dx-toolbar .dx-toolbar-label {
+  font-size: larger;
+  font-weight: bolder;
+}
+
+/* ==================================================================================== */
+#MainLayout {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: inherit;
+  width: inherit;
+  min-height: 100vh;
+  background-color: inherit;
+}
+
+/* ==================================================================================== */
+#LayoutHeader {
+  justify-content: flex-start;
+  text-align: center;
+  align-content: center;
+  height: 72px;
+  border-radius: unset;
+  padding: 0 1.2rem 0 1.2rem;
+  border-bottom: 0.0625rem solid;
+}
+
+/* ==================================================================================== */
+#LayoutContent {
+  justify-self: stretch;
+  flex: 1 1 auto;
+  overflow: hidden;
+  margin: unset;
+  width: auto;
+  border-radius: unset;
+  border: unset;
+  font-size: 1rem;
+}
+
+/* #LayoutContent .dx-drawer-panel-content {
+    background-color:gray;
+}
+
+#LayoutContent .dx-drawer-content {
+    background-color: whitesmoke;
+} */
+
+/* ==================================================================================== */
+#MainPage {
+  display: flex;
+  flex-direction: column;
+  width: inherit;
+  height: inherit;
+  overflow: hidden;
+  color: inherit;
+}
+
+#PageHeader {
+  text-align: center;
+  align-content: center;
+  padding: 0 0.6rem 0 0.6rem;
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border-radius: 0;
+  border-bottom: 0.0625rem solid;
+}
+
+#PageContains {
+  flex: 1 0 auto;
+  height: 0;
+  overflow: hidden;
+  /* padding: 0.5rem; */
+  background-color: transparent;
+}
+
+/* ==================================================================================== */
+#LayoutFooter {
+  display: flex;
+  justify-content: flex-end;
+  width: auto;
+  height: auto;
+  border-radius: 0rem;
+  border-top: 0.0625rem solid;
+}
+
+/* ==================================================================================== */
+
+/* ==================================================================================== */
+@media only screen and (max-width: 1280px) {
+  .pageButton {
+    margin: 0.5%;
+    width: 19%;
+  }
+}
+
+@media only screen and (max-width: 960px) {
+  #LayoutContent .ContainsSidebar {
+    padding: 0 3px 0 3px;
+  }
+
+  .pageButton {
+    margin: 1%;
+    width: 23%;
+  }
+
+}
+
+@media only screen and (max-width: 680px) {
+  .pageButton {
+    margin: 1.5%;
+    width: 30.33%;
+  }
+
+  .dx-actionsheet-container>* .dx-button-content {
+    justify-content: center;
+  }
+
+}
+
+@media only screen and (max-width: 480px) {
+  .pageButton {
+    margin: 0.9%;
+    width: 48.2%;
+  }
+
+}
+
+@media only screen and (max-width: 368px) {
+  .pageButton {
+    margin: auto;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+}

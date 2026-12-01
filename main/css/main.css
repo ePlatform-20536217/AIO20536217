@@ -32,7 +32,7 @@ body {
 }
 
 /* ==================================================================================== */
-#MainLayout {
+#_MainLayout {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -43,7 +43,7 @@ body {
 }
 
 /* ==================================================================================== */
-#LayoutHeader {
+#_LayoutHeader {
   justify-content: flex-start;
   text-align: center;
   align-content: center;
@@ -54,7 +54,7 @@ body {
 }
 
 /* ==================================================================================== */
-#LayoutContent {
+#_LayoutContent {
   justify-self: stretch;
   flex: 1 1 auto;
   overflow: hidden;
@@ -103,9 +103,10 @@ body {
 }
 
 /* ==================================================================================== */
-#LayoutFooter {
+#_LayoutFooter {
   display: flex;
   justify-content: flex-end;
+  margin-top: auto;
   width: auto;
   height: auto;
   border-radius: 0rem;

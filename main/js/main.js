@@ -1412,7 +1412,7 @@ $(document).ready(async function () {
                         cssClass: undefined,
                         template: `
                             <div id=UserPict style="padding: 0 0 0 12px;text-align: center; vertical-align: middle;">
-                                <img src="./assets/images/ePlatformAIO-white.png" style=";vertical-align: middle;object-fit:scale-down;max-height:46px")></img>
+                                <img src="./assets/images/LogoApp.png" style=";vertical-align: middle;object-fit:scale-down;max-height:46px")></img>
                             </div>                           
                         `,
                     },
@@ -1491,7 +1491,7 @@ $(document).ready(async function () {
 
         //Layout Contains =================================================
         LayoutContains:
-            $('#LayoutContent').dxDrawer({
+            $('#_LayoutContent').dxDrawer({
                 opened: false,
                 animationEnabled: false,
                 revealMode: "slide", //"slide | expand"
@@ -1503,7 +1503,7 @@ $(document).ready(async function () {
 
         //Layout Footer =================================================
         LayoutFooter:
-            $("#LayoutFooter").dxToolbar({
+            $("#_LayoutFooter").dxToolbar({
                 items: [
                     {
                         location: "center",
@@ -1634,20 +1634,21 @@ $(document).ready(async function () {
     };
     // _notify($(".dx-widget").css("border-color"));
     //===CHANGE COLOR TO BASE UI ===========================================================================
-    document.getElementById("LayoutHeader").style.borderColor = $(".dx-button").css("border-color");
+    // document.getElementById("LayoutHeader").style.borderColor = $(".dx-button").css("border-color");
 
-    document.getElementById("LayoutContent").style.borderColor = $(".dx-button").css("border-color");
+    // document.getElementById("LayoutContent").style.borderColor = $(".dx-button").css("border-color");
     // document.getElementById("PageContains").style.backgroundColor = $(".dx-button").css("border-color").replace("rgb", "rgba").replace(")", ", 0.9)");
 
-    document.getElementById("LayoutFooter").style.borderColor = $(".dx-button").css("border-color");
+    document.getElementById("_LayoutFooter").style.borderColor = $(".dx-button").css("border-color");
 
-    document.getElementById("PageHeader").style.borderColor = $(".dx-button").css("border-color");
+    // document.getElementById("PageHeader").style.borderColor = $(".dx-button").css("border-color");
     //==============================================================================
     _PageSidebar(_main.navigator.main);
 
-    _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
-    $("#PageContains").empty();
-    $("#PageContains").load(_main.arrVarGlobal._actPageContains);
+    // _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
+    _main.arrVarGlobal._actPageContains = "/pages/privacyandterms/privacyandterms.html";
+    $("#_LayoutContent").empty();
+    $("#_LayoutContent").load(_main.arrVarGlobal._actPageContains);
 
     $(window).resize(function () {
         _element.LayoutContains.option("openedStateMode", $(window).width() < 680 ? "overlap" : "shrink");
