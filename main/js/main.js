@@ -1403,7 +1403,7 @@ $(document).ready(async function () {
     _element = {
         //Item Header =================================================
         LayoutHeader:
-            $("#LayoutHeader").dxToolbar({
+            $("#_LayoutHeader").dxToolbar({
                 items: [
                     {
                         location: "before", //before|center|after
@@ -1639,7 +1639,8 @@ $(document).ready(async function () {
     // document.getElementById("LayoutContent").style.borderColor = $(".dx-button").css("border-color");
     // document.getElementById("PageContains").style.backgroundColor = $(".dx-button").css("border-color").replace("rgb", "rgba").replace(")", ", 0.9)");
 
-    document.getElementById("_LayoutFooter").style.borderColor = $(".dx-button").css("border-color");
+    _notify($(".dx-widget").css("border-color"));
+    document.getElementById("_LayoutFooter").style.borderColor = $(".dx-widget").css("border-color");
 
     // document.getElementById("PageHeader").style.borderColor = $(".dx-button").css("border-color");
     //==============================================================================
