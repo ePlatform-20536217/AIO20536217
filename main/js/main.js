@@ -1645,7 +1645,7 @@ $(document).ready(async function () {
     //==============================================================================
     _PageSidebar(_main.navigator.main);
 
-    // _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
+    _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
     _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
     $("#_LayoutContent").empty();
     $("#_LayoutContent").load(_main.arrVarGlobal._actPageContains);

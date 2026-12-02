@@ -6,6 +6,7 @@
     height: 100%;
     width: 100%;
     flex-wrap: wrap;
+    background-color: #0d170f;
 }
 
 /* .layout-01, */
@@ -52,7 +53,7 @@
 }
 
 .bannerimage {
-    width:90%;
+    width: 90%;
 }
 
 .banner-image-title {

@@ -104,12 +104,8 @@ body {
 
 /* ==================================================================================== */
 #_LayoutFooter {
-  display: flex;
   justify-content: flex-end;
-  margin-top: auto;
-  width: auto;
-  height: auto;
-  border-radius: 0rem;
+  border-radius: 0;
   border-top: 0.0625rem solid;
 }
 
