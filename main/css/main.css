@@ -1,13 +1,14 @@
+/* ==============================
+   HTML & BODY
+================================ */
 html,
 body {
   height: 100%;
-  overflow: hidden;
   margin: 0 auto;
+  overflow: hidden;
 }
 
 .dx-viewport {
-  height: 100%;
-  overflow: hidden;
   background-color: #0d1117;
 }
 
@@ -31,85 +32,67 @@ body {
   font-weight: bolder;
 }
 
-/* ==================================================================================== */
+/* ==============================
+   MAIN LAYOUT
+================================ */
 #_MainLayout {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   height: inherit;
   width: inherit;
-  min-height: 100vh;
   background-color: inherit;
 }
 
-/* ==================================================================================== */
+/* ==============================
+   HEADER
+================================ */
 #_LayoutHeader {
   justify-content: flex-start;
   text-align: center;
   align-content: center;
-  height: 72px;
-  border-radius: unset;
+  height: 56px;
+  border-radius: 0;
   padding: 0 1.2rem 0 1.2rem;
   border-bottom: 0.0625rem solid;
 }
 
-/* ==================================================================================== */
+/* ==============================
+   CONTENT
+================================ */
 #_LayoutContent {
-  justify-self: stretch;
-  flex: 1 1 auto;
-  overflow: hidden;
-  margin: unset;
-  width: auto;
-  border-radius: unset;
-  border: unset;
-  font-size: 1rem;
-}
-
-/* #LayoutContent .dx-drawer-panel-content {
-    background-color:gray;
-}
-
-#LayoutContent .dx-drawer-content {
-    background-color: whitesmoke;
-} */
-
-/* ==================================================================================== */
-#MainPage {
   display: flex;
-  flex-direction: column;
-  width: inherit;
-  height: inherit;
-  overflow: hidden;
-  color: inherit;
-}
+  flex: 1 1 0;
 
-#PageHeader {
-  text-align: center;
-  align-content: center;
-  padding: 0 0.6rem 0 0.6rem;
-  width: 100%;
+  min-height: 0;
   min-width: 0;
-  height: 56px;
-  border-radius: 0;
-  border-bottom: 0.0625rem solid;
+  width: inherit;
+
+  /* overflow: auto; */
+
+  margin: 0.5rem;
+  padding: 0;
+  /* box-sizing: border-box; */
+  border-radius: 0.8rem;
+    border: 0.0625rem solid;
 }
 
-#PageContains {
-  flex: 1 0 auto;
-  height: 0;
-  overflow: hidden;
-  /* padding: 0.5rem; */
-  background-color: transparent;
-}
-
-/* ==================================================================================== */
+/* ==============================
+   FOOTER
+================================ */
 #_LayoutFooter {
-  justify-content: flex-end;
-  border-radius: unset;
-  border-top: 0.0625rem solid;
-}
+  display: flex;
+  flex: 0 0 auto;
 
-/* ==================================================================================== */
+  justify-content: flex-end;
+  align-items: center;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  border-top: 0.0625rem solid;
+  border-radius: 0;
+}
 
 /* ==================================================================================== */
 @media only screen and (max-width: 1280px) {

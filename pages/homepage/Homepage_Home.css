@@ -7,6 +7,7 @@
     width: 100%;
     flex-wrap: wrap;
     background-color: #0d170f;
+    border-radius:inherit;
 }
 
 /* .layout-01, */

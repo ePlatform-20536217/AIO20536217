@@ -2,7 +2,7 @@ _main = {
     appConfig: {
         app: {
             title: "e-Platform ( 20536217 )",
-            iconUrl: "/assets/images/LOGO20536217.png",
+            iconUrl: "./assets/images/LOGO20536217.png",
             appname: "e-Platform AIO",
             appver: new Date().getFullYear() + "." + (new Date().getMonth() + 1),
             owner: "SD NEGERI TISNONEGARAN 3 PROBOLINGGO",
@@ -1388,7 +1388,7 @@ window.onload = () => {
 };
 
 //=======================================================
-$(document).ready(async function () {
+$(document).ready(function () {
     //App Head =================================================
     let _titleApp = document.createElement('title');
     _titleApp.innerHTML = _main.appConfig.app.title;
@@ -1632,22 +1632,20 @@ $(document).ready(async function () {
                 width: "auto",
             }).dxActionSheet("instance"),
     };
-    // _notify($(".dx-widget").css("border-color"));
+    // _notify($(".dx-button").css("border-color"));
     //===CHANGE COLOR TO BASE UI ===========================================================================
-    // document.getElementById("LayoutHeader").style.borderColor = $(".dx-button").css("border-color");
-
-    // document.getElementById("LayoutContent").style.borderColor = $(".dx-button").css("border-color");
+    document.getElementById("_LayoutHeader").style.borderColor = $(".dx-button").css("border-color");
+    
+    document.getElementById("_LayoutContent").style.borderColor = $(".dx-button").css("border-color");
     // document.getElementById("PageContains").style.backgroundColor = $(".dx-button").css("border-color").replace("rgb", "rgba").replace(")", ", 0.9)");
 
-    _notify($(".dx-widget").css("border-color"));
-    document.getElementById("_LayoutFooter").style.borderColor = $(".dx-widget").css("border-color");
+    document.getElementById("_LayoutFooter").style.borderColor = $(".dx-button").css("border-color");
 
     // document.getElementById("PageHeader").style.borderColor = $(".dx-button").css("border-color");
     //==============================================================================
-    _PageSidebar(_main.navigator.main);
+    // _PageSidebar(_main.navigator.main);
 
-    _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
-    _main.arrVarGlobal._actPageContains = "/pages/homepage/Homepage_Home.html";
+    _main.arrVarGlobal._actPageContains = "./pages/homepage/Homepage_Home.html";
     $("#_LayoutContent").empty();
     $("#_LayoutContent").load(_main.arrVarGlobal._actPageContains);
 
