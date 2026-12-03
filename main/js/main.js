@@ -1449,7 +1449,7 @@ $(document).ready(function () {
                     },
                     {
                         location: "after", //before|center|after
-                        locateInMenu: "never",//_main.account.user.cred == null ? "never" : "always", //auto|never|always
+                        locateInMenu: "auto",//_main.account.user.cred == null ? "never" : "always", //auto|never|always
                         visible: true,
                         widget: "dxDropDownButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
                         options: {
