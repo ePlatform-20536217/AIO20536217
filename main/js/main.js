@@ -1388,7 +1388,7 @@ window.onload = () => {
 };
 
 //=======================================================
-$(document).ready(function () {
+$(document).ready(async function () {
     //App Head =================================================
     let _titleApp = document.createElement('title');
     _titleApp.innerHTML = _main.appConfig.app.title;
@@ -1423,7 +1423,7 @@ $(document).ready(function () {
                         cssClass: undefined,
                         widget: "dxButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
                         options: {
-                            index: 2,
+                            index: 1,
                             // elementAttr: { id: "elHeader-" + (1).toString().padStart(3, "0"), },
                             text: "Kebijakan dan Ketentuan",
                             icon: "fas fa-user-shield",
@@ -1453,7 +1453,7 @@ $(document).ready(function () {
                         visible: true,
                         widget: "dxDropDownButton", //dxButton|dxButtonGroup|dxToolbar|dxTabs
                         options: {
-                            index: 3,
+                            index: 2,
                             items: [
                                 { id: 1, name: 'Profile', icon: 'user' },
                                 {
@@ -1479,11 +1479,11 @@ $(document).ready(function () {
                             activeStateEnabled: false,
                             disabled: false,
                             visible: true,
-                            onClick: () => {
-                                // if (_main.account.user.cred != null && _main.account.user.userstate != "Peserta Didik") {
-                                //_element.LayoutContains.toggle();
-                                // };
-                            },
+                            // onClick: () => {
+                            //     if (_main.account.user.cred != null && _main.account.user.userstate != "Peserta Didik") {
+                            //     _element.LayoutContains.toggle();
+                            //     };
+                            // },
                         },
                     },
                 ]
@@ -1636,7 +1636,7 @@ $(document).ready(function () {
     //===CHANGE COLOR TO BASE UI ===========================================================================
     document.getElementById("_LayoutHeader").style.borderColor = $(".dx-button").css("border-color");
     
-    document.getElementById("_LayoutContent").style.borderColor = $(".dx-button").css("border-color");
+    // document.getElementById("_LayoutContent").style.borderColor = $(".dx-button").css("border-color");
     // document.getElementById("PageContains").style.backgroundColor = $(".dx-button").css("border-color").replace("rgb", "rgba").replace(")", ", 0.9)");
 
     document.getElementById("_LayoutFooter").style.borderColor = $(".dx-button").css("border-color");

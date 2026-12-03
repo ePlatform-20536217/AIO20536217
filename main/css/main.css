@@ -19,7 +19,7 @@ body {
 /* ==================================================================================== */
 .dx-button {
   min-height: 2.5rem;
-  text-wrap: true;
+  /* text-wrap: true; */
 }
 
 .dx-dropdownbutton {
@@ -38,20 +38,23 @@ body {
 #_MainLayout {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  height: inherit;
   width: inherit;
+  height: inherit;
+  overflow: hidden;
   background-color: inherit;
 }
 
 /* ==============================
    HEADER
 ================================ */
+
 #_LayoutHeader {
+  display: flex;
   justify-content: flex-start;
   text-align: center;
   align-content: center;
   height: 56px;
+  width: 100%;
   border-radius: 0;
   padding: 0 0.8rem 0 0.8rem;
   border-bottom: 0.0625rem solid;
@@ -74,7 +77,7 @@ body {
   padding: 0;
   /* box-sizing: border-box; */
   border-radius: 0.8rem;
-    border: 0.0625rem solid;
+  /* border: 0.0625rem solid; */
 }
 
 /* ==============================
@@ -83,12 +86,10 @@ body {
 #_LayoutFooter {
   display: flex;
   flex: 0 0 auto;
-
+  min-height: 0;
+  min-width: 0;
   justify-content: flex-end;
   align-items: center;
-
-  width: 100%;
-  box-sizing: border-box;
 
   border-top: 0.0625rem solid;
   border-radius: 0;
